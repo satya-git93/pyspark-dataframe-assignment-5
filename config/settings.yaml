@@ -1,0 +1,24 @@
+spark:
+  app_name: "nyc-taxi-assignment-5"
+  executor_memory: "4g"
+  shuffle_partitions: 200
+  delta_packages: "io.delta:delta-spark_2.12:3.2.0"
+
+paths:
+  trips_parquet: "data/sample/trips.parquet"
+  trips_csv: "data/sample/trips.csv"
+  corrupt_json: "data/sample/trips_corrupt.json"
+  zones_lookup: "data/sample/zones.parquet"
+  payments: "data/sample/payments.parquet"
+  drivers: "data/sample/drivers.parquet"
+  delta_output: "data/output/trips_delta"
+  stream_input: "data/stream_in"
+  stream_checkpoint: "data/stream_chk"
+
+jdbc:
+  url: "jdbc:postgresql://localhost:5432/nyc_taxi"
+  table: "public.trips"
+  user_env: "PG_USER"
+  password_env: "PG_PASSWORD"
+  partition_column: "pickup_date"
+  num_partitions: 4

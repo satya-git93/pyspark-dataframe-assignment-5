@@ -1,0 +1,2 @@
+{"trip_id": 1, "driver_id": 101, "pickup_time": "2024-01-01T08:00:00", "fare_amount": 15.0, "pickup_zone_id": 1}
+{corrupt_json_line_here
